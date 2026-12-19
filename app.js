@@ -3,7 +3,6 @@
 const viewport = document.querySelector("#viewport");
 const scene = document.querySelector("#scene");
 const card = document.querySelector("#card");
-const credits = document.querySelector("#credits");
 const voice = document.querySelector("#voice");
 const play = document.querySelector("#play");
 const status = document.querySelector("#audioStatus");
@@ -177,7 +176,7 @@ function coast(event, drag) {
 }
 
 viewport.addEventListener("pointerdown", event => {
-  if (event.button !== 0 || pointers.size >= 2 || card.open || credits.open || selected) return;
+  if (event.button !== 0 || pointers.size >= 2 || card.open || selected) return;
   event.preventDefault();
   if (!pointers.size) {
     stopInertia();
@@ -256,14 +255,14 @@ viewport.addEventListener("wheel", event => {
 }, { passive: false });
 
 function select(button) {
-  if (selected || card.open || credits.open) return;
+  if (selected || card.open) return;
   stopInertia();
   selected = button;
   button.classList.add("is-selected");
   setTimeout(() => {
     button.classList.remove("is-selected");
     selected = null;
-    if (!credits.open && !viewport.hidden) openCard(button);
+    if (!viewport.hidden) openCard(button);
   }, reducedMotion.matches ? 50 : 210);
 }
 
@@ -279,34 +278,55 @@ function resetAudio() {
   voice.removeAttribute("src");
   voice.load();
   if (audioContext?.state === "running") audioContext.suspend().catch(() => {});
-  play.textContent = "▶  Послушать";
+  play.textContent = "▶︎  Послушать";
 }
 
 const cardScroll = document.querySelector("#cardScroll");
+const illustration = document.querySelector("#animalArt");
+const recordingInfo = document.querySelector("#recordingInfo");
+const recordingSource = document.querySelector("#recordingSource");
+const recordingAuthor = document.querySelector("#recordingAuthor");
+const recordingLicense = document.querySelector("#recordingLicense");
+
+function showIllustration(animal, sprite) {
+  const file = `media/cards/${animal}.webp`;
+  // Hide the previous animal while decoding the next. If this detailed drawing
+  // has not been visited offline yet, the original silhouette is in the shell.
+  illustration.classList.remove("picture-ready");
+  illustration.onload = () => illustration.classList.add("picture-ready");
+  illustration.onerror = () => {
+    illustration.onerror = null;
+    illustration.src = asset(sprite);
+  };
+  illustration.src = file;
+}
 
 function showAnimal(animal, sprite) {
   activeAnimal = animals[animal];
-  const { name, sound, habitat, behavior, facts, sources, recording, recordingNote } = activeAnimal;
+  const { name, sound, habitat, behavior, facts, recording, recordingNote } = activeAnimal;
   document.querySelector("#soundWord").textContent = sound;
   document.querySelector("#animalName").textContent = name;
-  document.querySelector("#animalArt").src = asset(sprite);
+  showIllustration(animal, sprite);
   document.querySelector("#habitatText").textContent = habitat;
   document.querySelector("#behaviorText").textContent = behavior;
   const note = document.querySelector("#recordingNote");
   note.textContent = recordingNote || "";
   note.hidden = !recordingNote;
-  const links = document.querySelector("#factSources");
-  links.closest("details").open = false;
-  links.replaceChildren(...sources.map(({ label, url }) => {
-    const item = document.createElement("li");
-    const link = document.createElement("a");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = label;
-    item.append(link);
-    return item;
-  }));
+  recordingInfo.open = false;
+  recordingInfo.hidden = !recording;
+  if (recording) {
+    recordingSource.href = recording.source;
+    recordingSource.textContent = recording.title;
+    recordingAuthor.textContent = recording.author;
+    const license = document.createElement(recording.licenseUrl ? "a" : "span");
+    if (recording.licenseUrl) {
+      license.href = recording.licenseUrl;
+      license.target = "_blank";
+      license.rel = "noopener noreferrer";
+    }
+    license.textContent = recording.license;
+    recordingLicense.replaceChildren(license);
+  }
   document.querySelector("#factList").replaceChildren(...facts.map(text => {
     const item = document.createElement("li");
     item.textContent = text;
@@ -453,25 +473,6 @@ card.addEventListener("close", () => {
   render();
 });
 
-for (const { name, recording } of Object.values(animals)) {
-  if (!recording) continue;
-  const line = document.createElement("li");
-  const link = document.createElement("a");
-  link.href = recording.source;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = recording.title;
-  const license = document.createElement(recording.licenseUrl ? "a" : "span");
-  if (recording.licenseUrl) {
-    license.href = recording.licenseUrl;
-    license.target = "_blank";
-    license.rel = "noopener noreferrer";
-  }
-  license.textContent = recording.license;
-  line.append(`${name} · `, link, ` · ${recording.author} · `, license);
-  document.querySelector("#creditList").append(line);
-}
-
 const chapter = document.querySelector("#openFarm");
 const back = document.querySelector("#backToChapters");
 const shelf = document.querySelector("#shelf");
@@ -489,18 +490,9 @@ function showFarm(open) {
 
 chapter.onclick = () => showFarm(true);
 back.onclick = () => showFarm(false);
-document.querySelector("#sources").onclick = () => {
-  stopInertia();
-  credits.showModal();
-};
-document.querySelector("#closeCredits").onclick = () => credits.close();
-for (const dialog of [card, credits]) {
-  dialog.addEventListener("click", event => {
-    if (event.target !== dialog) return;
-    if (dialog === card) closeCard();
-    else dialog.close();
-  });
-}
+card.addEventListener("click", event => {
+  if (event.target === card) closeCard();
+});
 
 // Build the map only when the chapter is opened.
 chapter.addEventListener("click", () => {

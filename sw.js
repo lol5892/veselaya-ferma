@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = `zveroknizhka:${scope.href}:`;
-const cacheName = cachePrefix + "9b29bb59eb62e9e0";
+const cacheName = cachePrefix + "adbcdb2043c7f126";
 const files = [
   "animals.js",
   "app.js",
@@ -17,6 +17,7 @@ const files = [
   "media/bee.mp3",
   "media/bee.png",
   "media/book-edges.webp",
+  "media/book-paper-dark.webp",
   "media/book-paper.webp",
   "media/cat.mp3",
   "media/cat.png",
@@ -68,6 +69,23 @@ const files = [
   "pwa.js",
   "style.css"
 ];
+const cardArtURLs = new Set([
+  "media/cards/bee.webp",
+  "media/cards/cat.webp",
+  "media/cards/cow.webp",
+  "media/cards/dog.webp",
+  "media/cards/donkey.webp",
+  "media/cards/duck.webp",
+  "media/cards/goat.webp",
+  "media/cards/goose.webp",
+  "media/cards/horse.webp",
+  "media/cards/pig.webp",
+  "media/cards/rabbit.webp",
+  "media/cards/rooster.webp",
+  "media/cards/sheep.webp",
+  "media/cards/swan.webp",
+  "media/cards/turkey.webp"
+].map(path => new URL(path, scope).href));
 const assetURLs = new Set(files.map(path => new URL(path, scope).href));
 const index = new URL("index.html", scope).href;
 
@@ -85,7 +103,7 @@ self.addEventListener("install", event => {
           if (response.status !== 200 || html !== (url === index)) {
             throw new Error(`Unexpected offline asset: ${path}`);
           }
-          if (url === index && !(await response.clone().text()).includes('id="openFarm"')) {
+          if (url === index && !(await response.clone().text()).includes('data-farm-shell="automatic"')) {
             throw new Error("Offline shell is not the farm");
           }
           await cache.put(url, response);
@@ -95,6 +113,9 @@ self.addEventListener("install", event => {
       await caches.delete(cacheName);
       throw error;
     }
+    // Activate after the complete shell is safe offline. This also upgrades
+    // older installed clients that only know the manual update flow.
+    await self.skipWaiting();
   })());
 });
 
@@ -108,7 +129,7 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("message", event => {
-  if (event.data?.type === "INSTALL_UPDATE") event.waitUntil(self.skipWaiting());
+  if (event.data?.type === "FARM_SHELL") event.ports[0]?.postMessage({ shell: "automatic" });
 });
 
 async function audioRange(cached, header) {
@@ -135,12 +156,21 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || request.headers.has("Authorization")) return;
 
   const start = request.mode === "navigate" && (request.url === scope.href || request.url === index);
-  if (!start && !assetURLs.has(request.url)) return;
+  const cardArt = cardArtURLs.has(request.url);
+  if (!start && !cardArt && !assetURLs.has(request.url)) return;
   const url = start ? index : request.url;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     const cached = await cache.match(url);
-    if (!cached) return fetch(request);
+    if (!cached) {
+      if (!cardArt) return fetch(request);
+      const response = await fetch(request);
+      if (response.status === 200 && !response.redirected &&
+          /^image\/webp\b/i.test(response.headers.get("Content-Type") || "")) {
+        event.waitUntil(cache.put(url, response.clone()).catch(() => {}));
+      }
+      return response;
+    }
     const range = request.headers.get("Range");
     return range && url.endsWith(".mp3") ? audioRange(cached, range) : cached;
   })());

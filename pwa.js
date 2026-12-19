@@ -12,30 +12,52 @@ if (appleMobile && safari && !standalone && canRegister) {
 
 if (canRegister) {
   const workers = navigator.serviceWorker;
-  const notice = document.querySelector("#updateNotice");
-  let controlled = Boolean(workers.controller);
+  let controller = workers.controller;
+  let reloading = false;
+
+  function loadNewVersion() {
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  }
+
   workers.addEventListener("controllerchange", () => {
-    if (controlled) location.reload();
-    controlled = Boolean(workers.controller);
+    const next = workers.controller;
+    if (controller && next && next !== controller) loadNewVersion();
+    if (next) controller = next;
   });
 
-  workers.register("./sw.js", { updateViaCache: "none" }).then(registration => {
-    const offerUpdate = () => {
-      notice.hidden = !(workers.controller && registration.waiting);
+  // An old document can finish loading the new script after the worker changes.
+  // Ask the controller to identify its shell before refreshing that document.
+  if (controller && document.documentElement.dataset.farmShell !== "automatic") {
+    const channel = new MessageChannel();
+    channel.port1.onmessage = ({ data }) => {
+      channel.port1.close();
+      if (data?.shell === "automatic") loadNewVersion();
     };
+    controller.postMessage({ type: "FARM_SHELL" }, [channel.port2]);
+    setTimeout(() => channel.port1.close(), 2000);
+  }
 
-    offerUpdate();
-    registration.addEventListener("updatefound", () => {
-      registration.installing?.addEventListener("statechange", offerUpdate);
+  workers.register("./sw.js", { updateViaCache: "none" }).then(registration => {
+    let checkInProgress;
+
+    function checkForUpdate() {
+      if (reloading || checkInProgress || registration.installing ||
+          document.visibilityState === "hidden" || !navigator.onLine) return;
+      checkInProgress = registration.update().catch(() => {}).finally(() => {
+        checkInProgress = null;
+      });
+    }
+
+    checkForUpdate();
+    window.addEventListener("online", checkForUpdate);
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) checkForUpdate();
     });
-    document.querySelector("#updateApp").onclick = () => {
-      registration.waiting?.postMessage({ type: "INSTALL_UPDATE" });
-    };
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") registration.update().catch(() => {});
-    });
+    document.addEventListener("visibilitychange", checkForUpdate);
   }).catch(() => {
-    // The farm is usable online even if storage or service workers are disabled.
+    // Registration and updates are optional for the first, online visit.
   });
 }
 

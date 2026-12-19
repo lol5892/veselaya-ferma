@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-farm-shell="automatic">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#233a29">
-  <title>Весёлая ферма · Зверокнижка</title>
+  <meta name="theme-color" content="#f9eed3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#29231e" media="(prefers-color-scheme: dark)">
+  <title>Учим животных</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/farm-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Весёлая ферма">
+  <meta name="apple-mobile-web-app-title" content="Учим животных">
   <link rel="stylesheet" href="style.css">
   <script defer src="animals.js"></script>
   <script defer src="map-art.js"></script>
@@ -19,10 +20,9 @@
   <main>
     <header class="masthead" id="shelfHeader">
       <div>
-        <p class="brand">Зверокнижка</p>
+        <p class="brand">Учим животных</p>
         <h1>Выбери карту</h1>
       </div>
-      <button id="sources" class="quiet" type="button">О записях</button>
     </header>
     <section id="shelf" aria-label="Карты">
       <button id="openFarm" type="button" class="chapter-card">
@@ -56,7 +56,7 @@
             <div class="art"><img id="animalArt" alt="" draggable="false"></div>
             <button type="button" class="quiet card-arrow" id="nextAnimal" aria-label="Следующий зверь">›</button>
           </div>
-          <button id="play" type="button">▶&nbsp; Послушать</button>
+          <button id="play" type="button">▶︎&nbsp; Послушать</button>
           <p id="audioStatus" aria-live="polite"></p>
         </div>
         <div class="card-details">
@@ -73,25 +73,17 @@
             <ul id="factList"></ul>
           </section>
           <p id="recordingNote" hidden></p>
-          <details class="fact-sources">
-            <summary>Источники фактов</summary>
-            <ul id="factSources"></ul>
+          <details class="recording-info" id="recordingInfo">
+            <summary>О записи</summary>
+            <p><a id="recordingSource" target="_blank" rel="noopener noreferrer"></a></p>
+            <p>Автор: <span id="recordingAuthor"></span></p>
+            <p>Лицензия: <span id="recordingLicense"></span></p>
+            <p class="recording-format">Запись подготовлена в MP3. Некоторые записи сокращены или усилены.</p>
           </details>
         </div>
       </div>
     </article>
   </dialog>
-  <dialog id="credits" aria-labelledby="creditsTitle">
-    <article>
-      <header class="dialog-header"><button class="quiet close" id="closeCredits" type="button" aria-label="Закрыть источники">×</button></header>
-      <section class="scroll credits-body">
-        <h2 id="creditsTitle">Записи и авторы</h2>
-        <p>Записи переведены в MP3. Некоторые звучат фрагментом, у тихих записей повышена громкость.</p>
-        <ul id="creditList"></ul>
-      </section>
-    </article>
-  </dialog>
-  <div id="updateNotice" hidden><button type="button" class="quiet" id="updateApp">Обновить приложение</button></div>
   <audio id="voice" preload="none"></audio>
 </body>
 </html>
