@@ -2,10 +2,11 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = `zveroknizhka:${scope.href}:`;
-const cacheName = cachePrefix + "adbcdb2043c7f126";
+const cacheName = cachePrefix + "5c932969260d4f0f";
 const files = [
   "animals.js",
   "app.js",
+  "audio-credits.html",
   "icons/farm-180.png",
   "icons/farm-192.png",
   "icons/farm-512.png",
@@ -34,8 +35,8 @@ const files = [
   "media/goat.png",
   "media/goose.mp3",
   "media/goose.png",
-  "media/horse.mp3",
   "media/horse.png",
+  "media/horse.wav",
   "media/panorama-map.webp",
   "media/pig.mp3",
   "media/pig.png",
@@ -88,6 +89,7 @@ const cardArtURLs = new Set([
 ].map(path => new URL(path, scope).href));
 const assetURLs = new Set(files.map(path => new URL(path, scope).href));
 const index = new URL("index.html", scope).href;
+const audioCredits = new URL("audio-credits.html", scope).href;
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -100,7 +102,7 @@ self.addEventListener("install", event => {
           const response = await fetch(url, { cache: "reload", mode: "same-origin", redirect: "error" });
           const type = response.headers.get("Content-Type") || "";
           const html = /^text\/html\b/i.test(type);
-          if (response.status !== 200 || html !== (url === index)) {
+          if (response.status !== 200 || html !== (url === index || url === audioCredits)) {
             throw new Error(`Unexpected offline asset: ${path}`);
           }
           if (url === index && !(await response.clone().text()).includes('data-farm-shell="automatic"')) {
@@ -132,7 +134,7 @@ self.addEventListener("message", event => {
   if (event.data?.type === "FARM_SHELL") event.ports[0]?.postMessage({ shell: "automatic" });
 });
 
-async function audioRange(cached, header) {
+async function audioRange(cached, header, type) {
   const match = /^bytes=(\d*)-(\d*)$/.exec(header);
   const bytes = await cached.arrayBuffer();
   const total = bytes.byteLength;
@@ -140,7 +142,7 @@ async function audioRange(cached, header) {
   const start = suffix ? Math.max(0, total - Number(match[2])) : Number(match?.[1]);
   const end = suffix || !match?.[2] ? total - 1 : Math.min(total - 1, Number(match[2]));
   const headers = {
-    "Content-Type": "audio/mpeg",
+    "Content-Type": type,
     "Accept-Ranges": "bytes"
   };
   if (!match || !Number.isSafeInteger(start) || start >= total || end < start) {
@@ -172,7 +174,10 @@ self.addEventListener("fetch", event => {
       return response;
     }
     const range = request.headers.get("Range");
-    return range && url.endsWith(".mp3") ? audioRange(cached, range) : cached;
+    if (!range) return cached;
+    if (url.endsWith(".mp3")) return audioRange(cached, range, "audio/mpeg");
+    if (url.endsWith(".wav")) return audioRange(cached, range, "audio/wav");
+    return cached;
   })());
 });
 

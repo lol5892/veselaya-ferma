@@ -12,7 +12,8 @@ const animals = {
       "author": "Secretlondon",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Из оригинала убран начальный щелчок (оставлен участок 0,22–2,185 с). Слегка снижен фон, выровнен уровень, края смягчены. MP3."
     },
     "habitat": "Домашние коровы живут на фермах. В тёплое время их часто выпускают на пастбище.",
     "behavior": "На лугу корова щиплет траву, а в хлеву может есть сено — высушенную траву.",
@@ -36,10 +37,13 @@ const animals = {
     ],
     "recording": {
       "file": "horse",
-      "title": "Wiehern.ogg",
-      "author": "Hü; версия Jonnmann",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg"
+      "title": "Hennissement de cheval #3",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0",
+      "source": "https://lasonotheque.org/hennissement-de-cheval-3-s0863.html",
+      "changes": "Новая настоящая запись одиночного ржания. Исходный WAV 48 кГц, фрагмент 0,095–1,87 с. Отфильтрован низкий гул, выровнен уровень, края смягчены. Сохранено в PCM WAV без сжатия с потерями.",
+      "format": "wav",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "habitat": "Домашние лошади живут в конюшнях и на пастбищах. На лугу они могут пастись много часов в день.",
     "behavior": "Лошадь ест траву и сено. Во время выпаса она ходит по лугу и щиплет траву понемногу.",
@@ -67,11 +71,12 @@ const animals = {
     ],
     "recording": {
       "file": "sheep",
-      "title": "Sheep bleat.ogg",
-      "author": "Eviatar Bach",
+      "title": "Sheep #2",
+      "author": "Joseph Sardin",
       "license": "CC0 1.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sheep_bleat.ogg",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "source": "https://bigsoundbank.com/sheep-2-s2344.html",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Одиночное блеяние из исходного WAV 48 кГц. Слегка снижен гул, выровнен уровень, края смягчены. MP3."
     },
     "habitat": "Овец держат на фермах и выпускают на пастбища. Они часто пасутся вместе, одной отарой.",
     "behavior": "Овца щиплет траву и после выпаса может лечь, чтобы пережевать жвачку.",
@@ -95,10 +100,12 @@ const animals = {
     ],
     "recording": {
       "file": "goat",
-      "title": "Herd of goats bleating.ogg",
-      "author": "stephan (PDSounds)",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg"
+      "title": "Bêlement de chèvre #1",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0",
+      "source": "https://lasonotheque.org/belement-de-chevre-1-s0279.html",
+      "changes": "Одиночное блеяние, взято из опубликованного WAV. Слегка снижен гул, выровнен уровень, края смягчены. MP3.",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "habitat": "Домашние козы живут на фермах. Они хорошо передвигаются по неровной земле.",
     "behavior": "Коза обкусывает листья и молодые ветки. Когда зелени мало, ей дают сено.",
@@ -118,11 +125,12 @@ const animals = {
     ],
     "recording": {
       "file": "pig",
-      "title": "Mudchute pig 2.ogg",
-      "author": "Secretlondon",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Mudchute_pig_2.ogg",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "title": "Pig - Multiple Snorts 1 - 96kHz.wav",
+      "author": "JarredGibb",
+      "license": "CC0 1.0",
+      "source": "https://freesound.org/people/JarredGibb/sounds/233184/",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Фрагмент 0,01–2,045 с настоящих хрюков из публичного HQ MP3-превью. Снижены гул и тихий фон, смягчены пики и края, выровнен уровень."
     },
     "habitat": "Домашние свиньи живут на фермах. Если их выпускают в загон, они много времени проводят, исследуя землю.",
     "behavior": "Свинья ест разную пищу. Она может рыть землю пятачком и искать корешки или другую еду.",
@@ -150,7 +158,8 @@ const animals = {
       "author": "Georgethewriter",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Rooster_crowing.oga",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Из исходной записи оставлено одно полное кукареканье (1,64–3,54 с). Снижен слишком высокий уровень, края смягчены. MP3."
     },
     "habitat": "Петух — самец домашней курицы. На ферме он живёт вместе с курами, в курятнике и во дворе.",
     "behavior": "Куры разгребают землю лапами и клюют то, что найдут: например, зёрна и насекомых.",
@@ -178,7 +187,8 @@ const animals = {
       "author": "Dan Crosby (Dcrosby)",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Meow.ogg",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Одно мяуканье из оригинала. Отфильтрован низкочастотный гул, выровнен уровень, края смягчены. MP3."
     },
     "habitat": "Домашние кошки живут рядом с людьми: в домах, городах и на фермах.",
     "behavior": "Кошка — хищник. На ферме она может подкрасться к мыши и поймать её.",
@@ -210,7 +220,8 @@ const animals = {
       "author": "Amada44",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Фрагмент 0,06–2,59 с из оригинала, три лая. Слегка снижен гул, добавлен запас по пику, края смягчены. MP3."
     },
     "habitat": "Домашние собаки живут рядом с людьми. На ферме собака может помогать пасти животных.",
     "behavior": "Собака ест корм, который приготовил человек, и исследует незнакомые места прежде всего по запахам.",
@@ -230,11 +241,12 @@ const animals = {
     ],
     "recording": {
       "file": "rabbit",
-      "title": "Rabbit oinks and squeaks",
-      "author": "kessir",
-      "license": "CC0 1.0",
-      "source": "https://freesound.org/people/kessir/sounds/372075/",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "title": "Sounds of a rollicking House Rabbit",
+      "author": "Fiver, der Hellseher",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sounds_of_a_rollicking_House_Rabbit.flac",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Голос возбуждённого домашнего кролика, фрагмент 11,14–13,19 с из исходного FLAC. Снижен гул и шорох, выровнен уровень, края смягчены. Производный MP3 под CC BY-SA 4.0."
     },
     "habitat": "Домашние кролики живут рядом с человеком. Их предки, дикие европейские кролики, прячутся в норах.",
     "behavior": "Кролик ест растительную пищу. Трава и сено помогают ему долго жевать.",
@@ -266,7 +278,8 @@ const animals = {
       "author": "Félix Blume",
       "license": "CC0 1.0",
       "source": "https://commons.wikimedia.org/wiki/File:157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "В выпуске v5 сохранён тот же MP3 из v4 побайтно. В v4 запись обрезана до первых 12 секунд и переведена в MP3."
     },
     "habitat": "Домашние ослы живут на фермах. Их дикие предки обитают в сухих районах Африки.",
     "behavior": "Осёл ест траву и другие растения. На ферме его могут кормить сеном.",
@@ -290,7 +303,8 @@ const animals = {
       "author": "Jonathon Jongsma",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC62258.ogg",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "В выпуске v5 сохранён тот же MP3 из v4 побайтно. В v4 исходный Ogg переведён в MP3 целиком. В записи звучит кряква."
     },
     "habitat": "Кряквы живут у прудов, озёр, рек и болот. Их можно увидеть и в городских парках.",
     "behavior": "Кряква ищет у поверхности семена, части растений и мелких водных животных.",
@@ -315,11 +329,12 @@ const animals = {
     ],
     "recording": {
       "file": "goose",
-      "title": "Oca Vulgar.ogg",
-      "author": "Vulcano",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Oca_Vulgar.ogg",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "title": "geese honking",
+      "author": "Val_Saville",
+      "license": "CC BY 3.0",
+      "source": "https://freesound.org/people/Val_Saville/sounds/202951/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Белые домашние гуси. Фрагмент 5,84–7,00 с из публичного HQ MP3-превью. Слегка снижен фон, выровнен уровень, края смягчены."
     },
     "habitat": "Белого домашнего гуся можно встретить на ферме. Дикий серый гусь живёт у водоёмов и кормится на лугах или полях.",
     "behavior": "Гуси щиплют траву. Серые гуси также едят корешки и листья злаков.",
@@ -333,7 +348,7 @@ const animals = {
         "url": "https://www.allaboutbirds.org/guide/Graylag_Goose/id"
       }
     ],
-    "recordingNote": "На рисунке белый домашний гусь. В записи гогочет серый гусь."
+    "recordingNote": "В записи звучат белые домашние гуси."
   },
   "swan": {
     "name": "Лебедь",
@@ -344,11 +359,12 @@ const animals = {
     ],
     "recording": {
       "file": "swan",
-      "title": "Cygnus olor - Mute Swan XC307509.mp3",
-      "author": "Alexander Kürthy",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Cygnus_olor_-_Mute_Swan_XC307509.mp3",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "title": "Waterfowl - Mute Swan; Three Grunts, Medium to Distant Perspective",
+      "author": "TheKingOfGeeks360 (TKOG360)",
+      "license": "CC0 1.0",
+      "source": "https://freesound.org/people/TheKingOfGeeks360/sounds/846652/",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Три тихих ворчания лебедя-шипуна (Cygnus olor), фрагмент 0,095–2,045 с из публичного HQ MP3-превью. Ослаблены низкий гул, верхние частоты и фон в паузах. Смягчены пики и края, выровнен уровень."
     },
     "habitat": "Лебедь-шипун живёт на прудах, озёрах и реках с водными растениями.",
     "behavior": "Он вытягивает шею и достаёт водные растения со дна или собирает их с поверхности.",
@@ -362,7 +378,7 @@ const animals = {
         "url": "https://www.allaboutbirds.org/guide/Mute_Swan/sounds"
       }
     ],
-    "recordingNote": "В записи слышны звуки лебедя-шипуна в полёте и шум его крыльев."
+    "recordingNote": "В записи звучат три тихих ворчания лебедя-шипуна."
   },
   "turkey": {
     "name": "Индюк",
@@ -376,7 +392,8 @@ const animals = {
       "title": "Gobbler.ogg",
       "author": "bod (PDSounds)",
       "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Gobbler.ogg"
+      "source": "https://commons.wikimedia.org/wiki/File:Gobbler.ogg",
+      "changes": "Из исходной записи оставлен один полный зов индюка (4,27–5,46 с). Выровнен уровень, края смягчены. MP3."
     },
     "habitat": "Домашние индейки живут на фермах. Их дикие сородичи встречаются в лесах и на опушках Северной Америки.",
     "behavior": "Индейки ищут еду на земле. Дикие индейки едят семена, орехи, ягоды и иногда насекомых.",
@@ -400,11 +417,12 @@ const animals = {
     ],
     "recording": {
       "file": "bee",
-      "title": "Buzzing bees.ogg",
-      "author": "Serg Childed",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Buzzing_bees.ogg",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      "title": "Bee recorded individually | Ida",
+      "author": "Félix Blume",
+      "license": "CC0 1.0",
+      "source": "https://freesound.org/people/felix.blume/sounds/588523/",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Фрагмент 1:08,96–1:12,04 из публичного HQ MP3-превью. Снижены гул и фоновый шум, выровнен уровень, края смягчены."
     },
     "habitat": "Медоносные пчёлы живут большой семьёй. На пасеке для них ставят ульи, а в природе семья может поселиться в дупле.",
     "behavior": "Пчёлы собирают с цветков нектар и пыльцу. У улья одни пчёлы передают нектар другим.",

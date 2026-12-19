@@ -283,10 +283,6 @@ function resetAudio() {
 
 const cardScroll = document.querySelector("#cardScroll");
 const illustration = document.querySelector("#animalArt");
-const recordingInfo = document.querySelector("#recordingInfo");
-const recordingSource = document.querySelector("#recordingSource");
-const recordingAuthor = document.querySelector("#recordingAuthor");
-const recordingLicense = document.querySelector("#recordingLicense");
 
 function showIllustration(animal, sprite) {
   const file = `media/cards/${animal}.webp`;
@@ -303,30 +299,12 @@ function showIllustration(animal, sprite) {
 
 function showAnimal(animal, sprite) {
   activeAnimal = animals[animal];
-  const { name, sound, habitat, behavior, facts, recording, recordingNote } = activeAnimal;
+  const { name, sound, habitat, behavior, facts, recording } = activeAnimal;
   document.querySelector("#soundWord").textContent = sound;
   document.querySelector("#animalName").textContent = name;
   showIllustration(animal, sprite);
   document.querySelector("#habitatText").textContent = habitat;
   document.querySelector("#behaviorText").textContent = behavior;
-  const note = document.querySelector("#recordingNote");
-  note.textContent = recordingNote || "";
-  note.hidden = !recordingNote;
-  recordingInfo.open = false;
-  recordingInfo.hidden = !recording;
-  if (recording) {
-    recordingSource.href = recording.source;
-    recordingSource.textContent = recording.title;
-    recordingAuthor.textContent = recording.author;
-    const license = document.createElement(recording.licenseUrl ? "a" : "span");
-    if (recording.licenseUrl) {
-      license.href = recording.licenseUrl;
-      license.target = "_blank";
-      license.rel = "noopener noreferrer";
-    }
-    license.textContent = recording.license;
-    recordingLicense.replaceChildren(license);
-  }
   document.querySelector("#factList").replaceChildren(...facts.map(text => {
     const item = document.createElement("li");
     item.textContent = text;
@@ -421,7 +399,8 @@ play.addEventListener("click", async () => {
     return;
   }
 
-  const src = `media/${activeAnimal.recording.file}.mp3`;
+  const { file, format = "mp3" } = activeAnimal.recording;
+  const src = `media/${file}.${format}`;
   const playback = { abort: new AbortController(), source: null };
   audioPlayback = playback;
   status.textContent = "";
