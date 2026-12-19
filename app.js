@@ -333,10 +333,10 @@ function openCard(button) {
 
 function fillDetails(root, animal) {
   const { habitat, behavior, facts } = animals[animal];
-  const sections = animalDetails[animal] || [
-    { title: "Где обитает", paragraphs: [habitat] },
-    { title: "Чем питается и как живёт", paragraphs: [behavior] },
-    { title: "Что интересно", paragraphs: facts }
+  const entries = animalDetails[animal];
+  const sections = [
+    { title: "О животном", topics: entries?.slice(0, 2) ?? [{ paragraphs: [habitat, behavior] }] },
+    { title: "Интересные факты", topics: entries?.slice(2) ?? [{ paragraphs: facts }] }
   ];
   root.querySelector("[data-card-details]").replaceChildren(...sections.map(section => {
     const details = document.createElement("details");
@@ -344,11 +344,20 @@ function fillDetails(root, animal) {
     summary.textContent = section.title;
     const body = document.createElement("div");
     body.className = "detail-copy";
-    body.append(...section.paragraphs.map(text => {
-      const p = document.createElement("p");
-      p.textContent = text;
-      return p;
-    }));
+    for (const topic of section.topics) {
+      const group = document.createElement("div");
+      if (topic.title) {
+        const heading = document.createElement("h3");
+        heading.textContent = topic.title;
+        group.append(heading);
+      }
+      for (const text of topic.paragraphs) {
+        const p = document.createElement("p");
+        p.textContent = text;
+        group.append(p);
+      }
+      body.append(group);
+    }
     details.append(summary, body);
     return details;
   }));
@@ -444,8 +453,6 @@ function stepCard(direction) {
   settleSlide(true);
 }
 
-document.querySelector("#prevAnimal").onclick = () => stepCard(-1);
-document.querySelector("#nextAnimal").onclick = () => stepCard(1);
 card.addEventListener("keydown", event => {
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
   event.preventDefault();
@@ -615,5 +622,15 @@ chapter.addEventListener("click", () => {
 }, { once: true });
 new ResizeObserver(resize).observe(viewport);
 
-
-
+const firstRun = document.querySelector("#firstRun");
+const firstRunKey = "learn-animals:onboarding-seen";
+function rememberGuide() {
+  try { localStorage.setItem(firstRunKey, "1"); } catch {}
+}
+firstRun.addEventListener("submit", rememberGuide);
+firstRun.addEventListener("cancel", rememberGuide);
+firstRun.addEventListener("close", () => chapter.focus({ preventScroll: true }));
+// Don't block the app if storage is disabled; the guide remains dismissible.
+let hasSeenGuide = false;
+try { hasSeenGuide = localStorage.getItem(firstRunKey) === "1"; } catch {}
+if (!hasSeenGuide) firstRun.showModal();

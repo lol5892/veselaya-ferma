@@ -53,16 +53,27 @@
           <h2 id="animalName" aria-live="polite" tabindex="-1"></h2>
           <p id="soundWord"></p>
           <div class="card-carousel">
-            <button type="button" class="quiet card-arrow" id="prevAnimal" aria-label="Предыдущий зверь">‹</button>
             <div class="art"><img id="animalArt" alt="" draggable="false"></div>
-            <button type="button" class="quiet card-arrow" id="nextAnimal" aria-label="Следующий зверь">›</button>
           </div>
           <button id="play" type="button">▶︎&nbsp; Послушать</button>
+          <p class="card-discovery">Листай влево и вправо · Больше о животном ниже</p>
           <p id="audioStatus" aria-live="polite"></p>
         </div>
         <div class="card-details" data-card-details></div>
       </div>
     </article>
+  </dialog>
+  <dialog id="firstRun" aria-labelledby="firstRunTitle">
+    <div class="first-run">
+      <p class="brand">Учим животных</p>
+      <h2 id="firstRunTitle">Вместе на ферму!</h2>
+      <ol>
+        <li>Откройте «Весёлую ферму» и нажмите на животное.</li>
+        <li>Нажмите «Послушать» и попробуйте вместе повторить его звук.</li>
+        <li>Листайте карточки влево и вправо. Прокрутите вниз, чтобы открыть рассказ о животном и интересные факты.</li>
+      </ol>
+      <form method="dialog"><button class="first-run-start" autofocus>Понятно</button></form>
+    </div>
   </dialog>
   <audio id="voice" preload="none"></audio>
 </body>
