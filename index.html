@@ -17,7 +17,7 @@
 </head>
 <body>
   <main>
-    <header class="masthead">
+    <header class="masthead" id="shelfHeader">
       <div>
         <p class="brand">Зверокнижка</p>
         <h1>Выбери карту</h1>
@@ -31,15 +31,17 @@
       </button>
       <p id="installHint" hidden>Safari → Поделиться → На экран «Домой»</p>
     </section>
-    <div id="viewport" aria-label="Интерактивная карта фермы" aria-describedby="hint" hidden>
+    <div id="viewport" role="region" aria-label="Интерактивная карта фермы" aria-describedby="mapHelp" hidden>
+      <p class="sr-only" id="mapHelp">Нажми на зверя, чтобы открыть карточку. Карту можно двигать пальцем и масштабировать двумя.</p>
       <div id="scene">
-        <img class="panorama" data-src="media/panorama.jpg" width="2172" height="724" alt="" draggable="false">
+        <img class="panorama" data-src="media/panorama-map.webp" width="2172" height="724" alt="" draggable="false">
       </div>
     </div>
-    <div id="hint" hidden>
-      <button id="backToChapters" class="quiet" type="button" hidden>‹ К картам</button>
-      <p>Нажми на зверя. Двигай карту пальцем и приближай двумя.</p>
-    </div>
+    <button id="backToChapters" class="quiet map-back" type="button" aria-label="Назад к картам" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5m7-7-7 7 7 7"/>
+      </svg>
+    </button>
   </main>
 
   <dialog id="card" aria-labelledby="animalName">
@@ -47,8 +49,8 @@
       <header class="dialog-header"><button class="quiet close" id="closeCard" type="button" aria-label="Закрыть карточку">×</button></header>
       <div class="scroll" id="cardScroll">
         <div class="card-intro">
-          <h2 id="soundWord"></h2>
-          <p id="animalName" aria-live="polite"></p>
+          <h2 id="animalName" aria-live="polite" tabindex="-1"></h2>
+          <p id="soundWord"></p>
           <div class="card-carousel">
             <button type="button" class="quiet card-arrow" id="prevAnimal" aria-label="Предыдущий зверь">‹</button>
             <div class="art"><img id="animalArt" alt="" draggable="false"></div>
@@ -57,10 +59,25 @@
           <button id="play" type="button">▶&nbsp; Послушать</button>
           <p id="audioStatus" aria-live="polite"></p>
         </div>
-        <section class="facts" aria-labelledby="factsTitle">
-          <h3 id="factsTitle">Что интересно</h3>
-          <ul id="factList"></ul>
-        </section>
+        <div class="card-details">
+          <section aria-labelledby="habitatTitle">
+            <h3 id="habitatTitle">Где обитает</h3>
+            <p id="habitatText"></p>
+          </section>
+          <section aria-labelledby="behaviorTitle">
+            <h3 id="behaviorTitle">Чем питается и как живёт</h3>
+            <p id="behaviorText"></p>
+          </section>
+          <section aria-labelledby="factsTitle">
+            <h3 id="factsTitle">Что интересно</h3>
+            <ul id="factList"></ul>
+          </section>
+          <p id="recordingNote" hidden></p>
+          <details class="fact-sources">
+            <summary>Источники фактов</summary>
+            <ul id="factSources"></ul>
+          </details>
+        </div>
       </div>
     </article>
   </dialog>

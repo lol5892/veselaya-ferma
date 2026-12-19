@@ -13,6 +13,7 @@ const width = 2172;
 const height = 724;
 const view = { x: 0, y: 0, scale: 1, w: 0, h: 0, min: 0 };
 let opener;
+let restoringMapFocus = false;
 let selected;
 let activeAnimal;
 let audioContext;
@@ -28,18 +29,19 @@ function asset(id) {
   return `media/${id}.png`;
 }
 
-function makeAnimal({ id, animal, x, y, w, h, polygon, insert }) {
+function makeAnimal({ id, animal, x, y, w, h, polygon }) {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = insert ? "animal is-insert" : "animal";
+  button.className = "animal";
   button.dataset.animal = animal;
   button.dataset.sprite = id;
   button.setAttribute("aria-label", animals[animal].name);
   Object.assign(button.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
   const image = new Image();
-  image.src = asset(id);
+  image.src = `media/tap/${id}.png`;
+  image.decoding = "async";
   image.alt = "";
-  image.className = "sprite";
+  image.className = "tap-art";
   image.draggable = false;
   const svg = document.createElementNS(svgNS, "svg");
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
@@ -54,7 +56,7 @@ function makeAnimal({ id, animal, x, y, w, h, polygon, insert }) {
   });
   button.addEventListener("focus", () => {
     viewport.scrollLeft = viewport.scrollTop = 0;
-    if (!button.matches(":focus-visible")) return;
+    if (card.open || restoringMapFocus || !button.matches(":focus-visible")) return;
     const px = view.x + (x + w / 2) * view.scale;
     const py = view.y + (y + h / 2) * view.scale;
     if (px < 0 || px > view.w || py < 0 || py > view.h) {
@@ -112,12 +114,12 @@ function resize() {
   const worldX = first ? width / 2 : (view.w / 2 - view.x) / view.scale;
   const worldY = first ? height / 2 : (view.h / 2 - view.y) / view.scale;
   Object.assign(view, { w, h });
-  const fit = Math.min(w / width, h / height);
-  view.min = fit;
+  const cover = Math.max(w / width, h / height);
+  view.min = cover;
   if (first) {
-    view.scale = w < 700 ? clamp(h / height, fit, .88) : fit;
+    view.scale = cover;
   } else {
-    view.scale = clamp(view.scale, fit, Math.max(2.4, fit));
+    view.scale = clamp(view.scale, cover, Math.max(2.4, cover));
   }
   view.x = w / 2 - worldX * view.scale;
   view.y = h / 2 - worldY * view.scale;
@@ -284,10 +286,27 @@ const cardScroll = document.querySelector("#cardScroll");
 
 function showAnimal(animal, sprite) {
   activeAnimal = animals[animal];
-  const { name, sound, facts, recording } = activeAnimal;
+  const { name, sound, habitat, behavior, facts, sources, recording, recordingNote } = activeAnimal;
   document.querySelector("#soundWord").textContent = sound;
   document.querySelector("#animalName").textContent = name;
   document.querySelector("#animalArt").src = asset(sprite);
+  document.querySelector("#habitatText").textContent = habitat;
+  document.querySelector("#behaviorText").textContent = behavior;
+  const note = document.querySelector("#recordingNote");
+  note.textContent = recordingNote || "";
+  note.hidden = !recordingNote;
+  const links = document.querySelector("#factSources");
+  links.closest("details").open = false;
+  links.replaceChildren(...sources.map(({ label, url }) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = label;
+    item.append(link);
+    return item;
+  }));
   document.querySelector("#factList").replaceChildren(...facts.map(text => {
     const item = document.createElement("li");
     item.textContent = text;
@@ -305,7 +324,7 @@ function openCard(button) {
   showAnimal(button.dataset.animal, button.dataset.sprite);
   card.showModal();
   cardScroll.scrollTop = 0;
-  document.querySelector("#closeCard").focus({ preventScroll: true });
+  document.querySelector("#animalName").focus({ preventScroll: true });
 }
 
 function stepCard(direction) {
@@ -412,6 +431,7 @@ voice.addEventListener("ended", () => {
 });
 
 function closeCard() {
+  restoringMapFocus = true;
   activeAnimal = null;
   resetAudio();
   card.close();
@@ -429,6 +449,7 @@ card.addEventListener("close", () => {
   view.x = x;
   view.y = y;
   viewport.scrollLeft = viewport.scrollTop = 0;
+  restoringMapFocus = false;
   render();
 });
 
@@ -454,14 +475,14 @@ for (const { name, recording } of Object.values(animals)) {
 const chapter = document.querySelector("#openFarm");
 const back = document.querySelector("#backToChapters");
 const shelf = document.querySelector("#shelf");
-const hint = document.querySelector("#hint");
-const heading = document.querySelector("h1");
+const shelfHeader = document.querySelector("#shelfHeader");
+const main = document.querySelector("main");
 
 function showFarm(open) {
   stopInertia();
-  shelf.hidden = open;
-  viewport.hidden = hint.hidden = back.hidden = !open;
-  heading.textContent = open ? "Весёлая ферма" : "Выбери карту";
+  shelf.hidden = shelfHeader.hidden = open;
+  viewport.hidden = back.hidden = !open;
+  main.classList.toggle("map-open", open);
   if (open) resize();
   (open ? back : chapter).focus({ preventScroll: true });
 }
@@ -488,5 +509,6 @@ chapter.addEventListener("click", () => {
   mapArt.forEach(makeAnimal);
 }, { once: true });
 new ResizeObserver(resize).observe(viewport);
+
 
 

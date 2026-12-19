@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = `zveroknizhka:${scope.href}:`;
-const cacheName = cachePrefix + "a77510486fcfee9b";
+const cacheName = cachePrefix + "9b29bb59eb62e9e0";
 const files = [
   "animals.js",
   "app.js",
@@ -16,6 +16,8 @@ const files = [
   "media/bee-mid.png",
   "media/bee.mp3",
   "media/bee.png",
+  "media/book-edges.webp",
+  "media/book-paper.webp",
   "media/cat.mp3",
   "media/cat.png",
   "media/chapter-cover.jpg",
@@ -33,8 +35,7 @@ const files = [
   "media/goose.png",
   "media/horse.mp3",
   "media/horse.png",
-  "media/map-backdrop.jpg",
-  "media/panorama.jpg",
+  "media/panorama-map.webp",
   "media/pig.mp3",
   "media/pig.png",
   "media/rabbit.mp3",
@@ -45,6 +46,23 @@ const files = [
   "media/sheep.png",
   "media/swan.mp3",
   "media/swan.png",
+  "media/tap/bee-low.png",
+  "media/tap/bee-mid.png",
+  "media/tap/bee.png",
+  "media/tap/cat.png",
+  "media/tap/cow.png",
+  "media/tap/dog.png",
+  "media/tap/donkey.png",
+  "media/tap/duck.png",
+  "media/tap/goat.png",
+  "media/tap/goose.png",
+  "media/tap/horse.png",
+  "media/tap/pig.png",
+  "media/tap/rabbit.png",
+  "media/tap/rooster.png",
+  "media/tap/sheep.png",
+  "media/tap/swan.png",
+  "media/tap/turkey.png",
   "media/turkey.mp3",
   "media/turkey.png",
   "pwa.js",
