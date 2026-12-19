@@ -107,9 +107,9 @@ dialog article { position: relative; max-height: inherit; display: flex; }
     var(--wash) repeat;
   border-bottom: 1px solid #bca57675;
 }
-#animalName:focus { outline: none; }
-#animalName { font-size: clamp(1.6rem, 6vw, 2.85rem); margin: 0; color: #424a33; }
-#soundWord {
+:is(#animalName, .preview-animalName):focus { outline: none; }
+:is(#animalName, .preview-animalName) { font-size: clamp(1.6rem, 6vw, 2.85rem); margin: 0; color: #424a33; }
+:is(#soundWord, .preview-soundWord) {
   color: #84562e; font: bold clamp(2.15rem, 8.6vw, 4.25rem)/1 Georgia, serif; margin: 0;
   text-shadow: 0 1px 0 #fff8e4;
 }
@@ -125,16 +125,16 @@ dialog article { position: relative; max-height: inherit; display: flex; }
   position: absolute; z-index: 1; top: 50%; transform: translateY(-50%);
   width: 44px; height: 44px; padding: 0; font-size: 1.7rem; line-height: 1;
 }
-#prevAnimal { left: 0; }
-#nextAnimal { right: 0; }
-#play {
+:is(#prevAnimal, .preview-prevAnimal) { left: 0; }
+:is(#nextAnimal, .preview-nextAnimal) { right: 0; }
+:is(#play, .preview-play) {
   border: 1px solid #37462d; background: linear-gradient(172deg, #5c6e47, #455634);
   color: #fff7df; font: 700 1.05rem/1.1 Georgia, serif; min-height: 48px;
   border-radius: 32px 27px 30px 24px / 24px 23px 26px 26px; padding: 10px 25px;
   box-shadow: inset 0 0 0 2px #dce5b135, 0 2px 0 #51402630;
 }
-#audioStatus { margin: 0; color: var(--muted); font-size: .88rem; }
-#audioStatus:empty { display: none; }
+:is(#audioStatus, .preview-audioStatus) { margin: 0; color: var(--muted); font-size: .88rem; }
+:is(#audioStatus, .preview-audioStatus):empty { display: none; }
 .card-details {
   max-width: 680px; margin: 0 auto;
   padding: 24px max(24px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
@@ -226,17 +226,29 @@ dialog article { position: relative; max-height: inherit; display: flex; }
     background: radial-gradient(ellipse at 50% 53%, #bf915b21, transparent 72%), var(--wash);
     border-color: #725a44;
   }
-  #animalName { color: var(--heading); }
-  #soundWord { color: #f5cd91; text-shadow: 0 1px 0 #21160e; }
+  :is(#animalName, .preview-animalName) { color: var(--heading); }
+  :is(#soundWord, .preview-soundWord) { color: #f5cd91; text-shadow: 0 1px 0 #21160e; }
   .art { background: radial-gradient(ellipse at 50% 56%, #f5c98426, transparent 68%); }
-  #play { border-color: #9bab7c; background: linear-gradient(172deg, #66774e, #4c5f3d); }
+  :is(#play, .preview-play) { border-color: #9bab7c; background: linear-gradient(172deg, #66774e, #4c5f3d); }
   .recording-info { background: #f6d29a0b; border-color: #90765a; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
   .card-intro { padding-top: max(24px, env(safe-area-inset-top)); gap: 5px; }
-  #animalName { font-size: clamp(1.25rem, 4.8dvh, 1.8rem); }
-  #soundWord { font-size: clamp(1.75rem, 8dvh, 2.4rem); }
+  :is(#animalName, .preview-animalName) { font-size: clamp(1.25rem, 4.8dvh, 1.8rem); }
+  :is(#soundWord, .preview-soundWord) { font-size: clamp(1.75rem, 8dvh, 2.4rem); }
   .art {
     height: clamp(92px, calc(100dvh - 180px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 330px);
   }
 }
+
+.card-slide-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.card-preview { position: absolute; inset: 0; overflow: hidden; background: var(--paper) var(--wash); will-change: transform; }
+.card-sliding #cardScroll { opacity: 0; }
+#card .dialog-header { z-index: 3; }
+.card-details details { border: 1px solid #ae92675e; border-radius: 17px; margin: 0 0 12px; background: #d3a86813; }
+.card-details summary { font: bold clamp(1.05rem, 4vw, 1.22rem)/1.35 Georgia, serif; color: var(--heading); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; min-height: 48px; cursor: pointer; list-style: none; }
+.card-details summary::-webkit-details-marker { display: none; }
+.card-details summary::after { content: ""; flex: 0 0 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 4px 5px 0; }
+.card-details details[open] > summary::after { transform: rotate(225deg); margin-bottom: -2px; }
+.detail-copy { padding: 0 16px 16px; line-height: 1.55; }
+.detail-copy p + p { margin-top: .75em; }

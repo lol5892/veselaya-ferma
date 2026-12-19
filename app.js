@@ -284,10 +284,21 @@ function resetAudio() {
 const cardScroll = document.querySelector("#cardScroll");
 const illustration = document.querySelector("#animalArt");
 
-function showIllustration(animal, sprite) {
+function showIllustration(animal, sprite, preview) {
   const file = `media/cards/${animal}.webp`;
   // Hide the previous animal while decoding the next. If this detailed drawing
   // has not been visited offline yet, the original silhouette is in the shell.
+  if (preview?.complete && preview.naturalWidth) {
+    illustration.onload = illustration.onerror = null;
+    illustration.src = preview.currentSrc || preview.src;
+    illustration.classList.add("picture-ready");
+    const detailed = new Image();
+    detailed.onload = () => {
+      if (activeAnimal === animals[animal]) illustration.src = detailed.src;
+    };
+    detailed.src = file;
+    return;
+  }
   illustration.classList.remove("picture-ready");
   illustration.onload = () => illustration.classList.add("picture-ready");
   illustration.onerror = () => {
@@ -297,19 +308,13 @@ function showIllustration(animal, sprite) {
   illustration.src = file;
 }
 
-function showAnimal(animal, sprite) {
+function showAnimal(animal, sprite, preview) {
   activeAnimal = animals[animal];
-  const { name, sound, habitat, behavior, facts, recording } = activeAnimal;
+  const { name, sound, recording } = activeAnimal;
   document.querySelector("#soundWord").textContent = sound;
   document.querySelector("#animalName").textContent = name;
-  showIllustration(animal, sprite);
-  document.querySelector("#habitatText").textContent = habitat;
-  document.querySelector("#behaviorText").textContent = behavior;
-  document.querySelector("#factList").replaceChildren(...facts.map(text => {
-    const item = document.createElement("li");
-    item.textContent = text;
-    return item;
-  }));
+  showIllustration(animal, sprite, preview);
+  fillDetails(cardScroll, animal);
   resetAudio();
   play.hidden = !recording;
   status.textContent = recording ? "" : "Пока нет подтверждённой записи.";
@@ -325,11 +330,118 @@ function openCard(button) {
   document.querySelector("#animalName").focus({ preventScroll: true });
 }
 
+
+function fillDetails(root, animal) {
+  const { habitat, behavior, facts } = animals[animal];
+  const sections = animalDetails[animal] || [
+    { title: "Где обитает", paragraphs: [habitat] },
+    { title: "Чем питается и как живёт", paragraphs: [behavior] },
+    { title: "Что интересно", paragraphs: facts }
+  ];
+  root.querySelector("[data-card-details]").replaceChildren(...sections.map(section => {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = section.title;
+    const body = document.createElement("div");
+    body.className = "detail-copy";
+    body.append(...section.paragraphs.map(text => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      return p;
+    }));
+    details.append(summary, body);
+    return details;
+  }));
+}
+
+const indexFor = direction => (cardIndex + direction + uniqueAnimals.length) % uniqueAnimals.length;
+let swipe, slide;
+function displayIndex(index, preview) {
+  cardIndex = index;
+  const { animal, id } = uniqueAnimals[index];
+  showAnimal(animal, id, preview);
+}
+function removeSlide() {
+  swipe = null;
+  if (!slide) return;
+  const prev = slide;
+  slide = null;
+  prev.animations.forEach(animation => animation.cancel());
+  prev.layer.remove();
+  card.classList.remove("card-sliding");
+}
+function makePreview(entry) {
+  const page = cardScroll.cloneNode(true);
+  for (const element of [page, ...page.querySelectorAll("[id]")]) {
+    if (element.id) element.classList.add("preview-" + element.id);
+    element.removeAttribute("id");
+    element.removeAttribute("aria-live");
+    element.removeAttribute("tabindex");
+  }
+  page.classList.add("card-preview");
+  page.inert = true;
+  if (entry) {
+    const model = animals[entry.animal];
+    page.querySelector(".preview-animalName").textContent = model.name;
+    page.querySelector(".preview-soundWord").textContent = model.sound;
+    page.querySelector(".preview-play").textContent = "▶︎  Послушать";
+    page.querySelector(".preview-play").hidden = !model.recording;
+    page.querySelector(".preview-audioStatus").textContent = "";
+    const art = page.querySelector(".preview-animalArt");
+    const detailed = new Image();
+    art.src = asset(entry.id);
+    art.classList.add("picture-ready");
+    detailed.onload = () => { art.src = detailed.src; };
+    detailed.src = `media/cards/${entry.animal}.webp`;
+    fillDetails(page, entry.animal);
+  } else {
+    const art = page.querySelector(".preview-animalArt");
+    art.classList.add("picture-ready");
+  }
+  return page;
+}
+function beginSlide(direction) {
+  const outgoingScroll = cardScroll.scrollTop;
+  const layer = document.createElement("div");
+  layer.className = "card-slide-layer";
+  layer.setAttribute("aria-hidden", "true");
+  layer.inert = true;
+  const outgoing = makePreview();
+  const incoming = makePreview(uniqueAnimals[indexFor(direction)]);
+  layer.append(outgoing, incoming);
+  cardScroll.after(layer);
+  outgoing.scrollTop = outgoingScroll;
+  card.classList.add("card-sliding");
+  slide = { layer, outgoing, incoming, direction, width: cardScroll.clientWidth, offset: 0, animations: [], settling: false };
+  placeSlide(0);
+}
+const translateCard = offset => `translate3d(${offset}px,0,0)`;
+function placeSlide(offset) {
+  slide.offset = offset;
+  slide.outgoing.style.transform = translateCard(offset);
+  slide.incoming.style.transform = translateCard(offset + slide.direction * slide.width);
+}
+function settleSlide(commit) {
+  if (!slide || slide.settling) return;
+  const session = slide;
+  session.settling = true;
+  const target = commit ? -session.direction * session.width : 0;
+  if (commit) resetAudio();
+  const options = { duration: Math.min(290, Math.max(140, Math.abs(target - session.offset) * .55)), easing: "cubic-bezier(.2,.72,.24,1)", fill: "forwards" };
+  const endpoints = [0, session.direction * session.width];
+  session.animations = [session.outgoing, session.incoming].map((page, i) => page.animate(
+    [{ transform: translateCard(session.offset + endpoints[i]) }, { transform: translateCard(target + endpoints[i]) }], options));
+  Promise.all(session.animations.map(animation => animation.finished)).then(() => {
+    if (slide !== session) return;
+    if (commit && card.open) displayIndex(indexFor(session.direction), session.incoming.querySelector('.preview-animalArt'));
+    removeSlide();
+  }).catch(() => {});
+}
 function stepCard(direction) {
-  if (!card.open) return;
-  cardIndex = (cardIndex + direction + uniqueAnimals.length) % uniqueAnimals.length;
-  const { animal, id } = uniqueAnimals[cardIndex];
-  showAnimal(animal, id);
+  if (!card.open || slide) return;
+  if (reducedMotion.matches) return displayIndex(indexFor(direction));
+  beginSlide(direction);
+  settleSlide(true);
 }
 
 document.querySelector("#prevAnimal").onclick = () => stepCard(-1);
@@ -339,28 +451,50 @@ card.addEventListener("keydown", event => {
   event.preventDefault();
   stepCard(event.key === "ArrowRight" ? 1 : -1);
 });
+card.addEventListener("close", removeSlide);
 
-let swipe;
-cardScroll.addEventListener("touchstart", event => {
-  swipe = null;
-  if (event.touches.length !== 1 || event.target.closest("button, a")) return;
-  const touch = event.touches[0];
-  swipe = { id: touch.identifier, x: touch.clientX, y: touch.clientY, scroll: cardScroll.scrollTop };
-}, { passive: true });
-
-cardScroll.addEventListener("touchcancel", () => { swipe = null; });
-cardScroll.addEventListener("touchend", event => {
-  const start = swipe;
-  swipe = null;
-  if (!start || Math.abs(cardScroll.scrollTop - start.scroll) > 5) return;
-  const touch = Array.from(event.changedTouches).find(item => item.identifier === start.id);
-  if (!touch) return;
-  const dx = touch.clientX - start.x;
-  const dy = touch.clientY - start.y;
-  if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
-  if (event.cancelable) event.preventDefault();
-  stepCard(dx < 0 ? 1 : -1);
-}, { passive: false });
+cardScroll.addEventListener("pointerdown", event => {
+  if (event.pointerType === "mouse" || !event.isPrimary || slide || event.target.closest("button, a")) return;
+  swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, lock: null };
+});
+cardScroll.addEventListener("pointermove", event => {
+  if (!swipe || swipe.id !== event.pointerId) return;
+  const dx = event.clientX - swipe.x, dy = event.clientY - swipe.y;
+  if (!swipe.lock) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 9) return;
+    swipe.lock = Math.abs(dx) > Math.abs(dy) * 1.3 ? "x" : "y";
+  }
+  if (swipe.lock !== "x" || reducedMotion.matches) return;
+  const direction = dx < 0 ? 1 : -1;
+  if (slide && slide.direction !== direction) {
+    const gesture = swipe;
+    removeSlide();
+    swipe = gesture;
+  }
+  if (!slide) beginSlide(direction);
+  placeSlide(Math.max(-slide.width, Math.min(slide.width, dx)));
+});
+for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
+  cardScroll.addEventListener(name, event => {
+    if (!swipe || swipe.id !== event.pointerId) return;
+    const gesture = swipe;
+    swipe = null;
+    const dx = event.clientX - gesture.x;
+    const commit = name === "pointerup" && gesture.lock === "x" && Math.abs(dx) >= 48;
+    if (slide) settleSlide(commit);
+    else if (commit) displayIndex(indexFor(dx < 0 ? 1 : -1));
+  });
+}
+let swallowClickUntil = 0;
+cardScroll.addEventListener("pointerup", () => {
+  if (slide) swallowClickUntil = performance.now() + 350;
+});
+cardScroll.addEventListener("click", event => {
+  if (performance.now() > swallowClickUntil) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}, true);
+window.addEventListener("resize", removeSlide);
 
 function unlockCachedAudio() {
   const Context = window.AudioContext || window.webkitAudioContext;

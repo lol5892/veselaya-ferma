@@ -12,6 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="Учим животных">
   <link rel="stylesheet" href="style.css">
   <script defer src="animals.js"></script>
+  <script defer src="animal-details.js"></script>
   <script defer src="map-art.js"></script>
   <script defer src="app.js"></script>
   <script defer src="pwa.js"></script>
@@ -59,20 +60,7 @@
           <button id="play" type="button">▶︎&nbsp; Послушать</button>
           <p id="audioStatus" aria-live="polite"></p>
         </div>
-        <div class="card-details">
-          <section aria-labelledby="habitatTitle">
-            <h3 id="habitatTitle">Где обитает</h3>
-            <p id="habitatText"></p>
-          </section>
-          <section aria-labelledby="behaviorTitle">
-            <h3 id="behaviorTitle">Чем питается и как живёт</h3>
-            <p id="behaviorText"></p>
-          </section>
-          <section aria-labelledby="factsTitle">
-            <h3 id="factsTitle">Что интересно</h3>
-            <ul id="factList"></ul>
-          </section>
-        </div>
+        <div class="card-details" data-card-details></div>
       </div>
     </article>
   </dialog>
