@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#233a29">
+  <title>Весёлая ферма · Зверокнижка</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/farm-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Весёлая ферма">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="animals.js"></script>
+  <script defer src="map-art.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="pwa.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <p class="brand">Зверокнижка</p>
+        <h1>Выбери карту</h1>
+      </div>
+      <button id="sources" class="quiet" type="button">О записях</button>
+    </header>
+    <section id="shelf" aria-label="Карты">
+      <button id="openFarm" type="button" class="chapter-card">
+        <img src="media/chapter-cover.jpg" width="690" height="230" alt="">
+        <span>Весёлая ферма</span>
+      </button>
+      <p id="installHint" hidden>Safari → Поделиться → На экран «Домой»</p>
+    </section>
+    <div id="viewport" aria-label="Интерактивная карта фермы" aria-describedby="hint" hidden>
+      <div id="scene">
+        <img class="panorama" data-src="media/panorama.jpg" width="2172" height="724" alt="" draggable="false">
+      </div>
+    </div>
+    <div id="hint" hidden>
+      <button id="backToChapters" class="quiet" type="button" hidden>‹ К картам</button>
+      <p>Нажми на зверя. Двигай карту пальцем и приближай двумя.</p>
+    </div>
+  </main>
+
+  <dialog id="card" aria-labelledby="animalName">
+    <article>
+      <header class="dialog-header"><button class="quiet close" id="closeCard" type="button" aria-label="Закрыть карточку">×</button></header>
+      <div class="scroll" id="cardScroll">
+        <div class="card-intro">
+          <h2 id="soundWord"></h2>
+          <p id="animalName" aria-live="polite"></p>
+          <div class="card-carousel">
+            <button type="button" class="quiet card-arrow" id="prevAnimal" aria-label="Предыдущий зверь">‹</button>
+            <div class="art"><img id="animalArt" alt="" draggable="false"></div>
+            <button type="button" class="quiet card-arrow" id="nextAnimal" aria-label="Следующий зверь">›</button>
+          </div>
+          <button id="play" type="button">▶&nbsp; Послушать</button>
+          <p id="audioStatus" aria-live="polite"></p>
+        </div>
+        <section class="facts" aria-labelledby="factsTitle">
+          <h3 id="factsTitle">Что интересно</h3>
+          <ul id="factList"></ul>
+        </section>
+      </div>
+    </article>
+  </dialog>
+  <dialog id="credits" aria-labelledby="creditsTitle">
+    <article>
+      <header class="dialog-header"><button class="quiet close" id="closeCredits" type="button" aria-label="Закрыть источники">×</button></header>
+      <section class="scroll credits-body">
+        <h2 id="creditsTitle">Записи и авторы</h2>
+        <p>Записи переведены в MP3. Некоторые звучат фрагментом, у тихих записей повышена громкость.</p>
+        <ul id="creditList"></ul>
+      </section>
+    </article>
+  </dialog>
+  <div id="updateNotice" hidden><button type="button" class="quiet" id="updateApp">Обновить приложение</button></div>
+  <audio id="voice" preload="none"></audio>
+</body>
+</html>
+
+
