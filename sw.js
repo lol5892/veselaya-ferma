@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = `zveroknizhka:${scope.href}:`;
-const cacheName = cachePrefix + "f738d2129cd9b1bb";
+const cacheName = cachePrefix + "01a98d0fc6bac3ce";
 const files = [
   "animals.js",
   "animal-details.js",
