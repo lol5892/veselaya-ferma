@@ -9,7 +9,9 @@ const status = document.querySelector("#audioStatus");
 const svgNS = "http://www.w3.org/2000/svg";
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const width = 2172;
-const height = 724;
+const height = 1610;
+const originalFarmHeight = 724;
+const startingMapCenterY = 442 + originalFarmHeight / 2;
 const view = { x: 0, y: 0, scale: 1, w: 0, h: 0, min: 0 };
 let opener;
 let restoringMapFocus = false;
@@ -111,12 +113,12 @@ function resize() {
   stopInertia();
   const first = !view.w;
   const worldX = first ? width / 2 : (view.w / 2 - view.x) / view.scale;
-  const worldY = first ? height / 2 : (view.h / 2 - view.y) / view.scale;
+  const worldY = first ? startingMapCenterY : (view.h / 2 - view.y) / view.scale;
   Object.assign(view, { w, h });
   const cover = Math.max(w / width, h / height);
   view.min = cover;
   if (first) {
-    view.scale = cover;
+    view.scale = Math.max(cover, w / width, h / originalFarmHeight);
   } else {
     view.scale = clamp(view.scale, cover, Math.max(2.4, cover));
   }
@@ -253,6 +255,17 @@ viewport.addEventListener("wheel", event => {
   const anchor = point(event);
   zoom(anchor, anchor, Math.exp(-event.deltaY * (event.deltaMode ? .035 : .002)));
 }, { passive: false });
+
+viewport.addEventListener("keydown", event => {
+  if (event.target !== viewport || card.open) return;
+  const delta = { ArrowLeft: [1,0], ArrowRight: [-1,0], ArrowUp: [0,1], ArrowDown: [0,-1] }[event.key];
+  if (!delta) return;
+  event.preventDefault();
+  stopInertia();
+  view.x += delta[0] * view.w * .34;
+  view.y += delta[1] * view.h * .34;
+  render();
+});
 
 function select(button) {
   if (selected || card.open) return;

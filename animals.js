@@ -440,5 +440,121 @@ const animals = {
         "url": "https://ask.ifas.ufl.edu/publication/in868"
       }
     ]
+  },
+  "hen": {
+    "name": "Курица",
+    "sound": "Ко-ко-ко!",
+    "facts": [
+      "Курица может лечь в сухую землю, взъерошить перья и посыпать себя пылью. Со стороны похоже на игру, но так она ухаживает за оперением.",
+      "У курицы есть особый тихий зов, которым она подзывает цыплят к корму."
+    ],
+    "recording": {
+      "file": "hen",
+      "title": "Chicken clucking",
+      "author": "Breviceps",
+      "license": "CC0 1.0",
+      "source": "https://freesound.org/people/Breviceps/sounds/456803/",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Подлинная запись, фрагмент 2.78–5.24 с. Смягчены края, убраны низкий гул и часть высоких шумов, отрегулирована громкость. MP3."
+    },
+    "habitat": "Домашние куры ночуют в курятнике. Внутри есть сухая подстилка, гнёзда и насесты — перекладины, на которые птицы забираются отдыхать.",
+    "behavior": "Курица разгребает землю лапами, а затем подбирает клювом семена, травинки и мелких насекомых.",
+    "sources": [
+      {
+        "label": "Alabama Cooperative Extension · Поведение домашних кур",
+        "url": "https://www.aces.edu/blog/topics/poultry/common-backyard-chicken-behaviors/"
+      },
+      {
+        "label": "Исследование · Голосовые сигналы курицы у корма",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12115288/"
+      },
+      {
+        "label": "Extension · Пищеварение птиц и мускульный желудок",
+        "url": "https://poultry.extension.org/articles/poultry-anatomy/avian-digestive-system/"
+      }
+    ]
+  },
+  "chick": {
+    "name": "Цыплёнок",
+    "sound": "Пи-пи-пи!",
+    "facts": [
+      "Цыплёнок обычно вылупляется примерно через 21 день. Пробить скорлупу ему помогает маленький бугорок на клюве — яйцевой зуб.",
+      "Незадолго до вылупления птенцы уже издают звуки в яйце. Наседка тоже может тихо квохтать, сидя на кладке."
+    ],
+    "recording": {
+      "file": "chick",
+      "title": "Chick chirping",
+      "author": "jsbarrett",
+      "license": "CC0 1.0",
+      "source": "https://freesound.org/people/jsbarrett/sounds/200331/",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Подлинная запись, фрагмент 0.02–2.74 с. Смягчены края, убраны низкий гул и часть высоких шумов, отрегулирована громкость. MP3."
+    },
+    "habitat": "Цыплёнок — детёныш курицы. Сразу после вылупления он покрыт пухом. Позже на крыльях и хвосте начинают расти настоящие перья.",
+    "behavior": "Когда пух обсохнет, цыплёнок уже способен ходить и клевать. Курица показывает ему, где искать корм.",
+    "sources": [
+      {
+        "label": "Extension · Как развивается цыплёнок",
+        "url": "https://poultry.extension.org/articles/poultry-anatomy/avian-embryology/"
+      },
+      {
+        "label": "MSD Veterinary Manual · Поведение кур и цыплят",
+        "url": "https://www.msdvetmanual.com/behavior/behavior-of-poultry/behavior-of-poultry"
+      }
+    ]
+  },
+  "quail": {
+    "name": "Перепёлка",
+    "sound": "Тю-р-р!",
+    "facts": [
+      "На скорлупе перепелиных яиц часто видны тёмные пятна. У разных яиц они могут быть крупными, мелкими или почти сливаться.",
+      "Японский перепел становится взрослым уже примерно в шесть недель. Это чуть больше месяца."
+    ],
+    "recording": {
+      "file": "quail",
+      "title": "Fowl - Japanese Quail; Three Trills, Various Perspectives",
+      "author": "TheKingOfGeeks360 (TKOG360)",
+      "license": "CC0 1.0",
+      "source": "https://freesound.org/people/TheKingOfGeeks360/sounds/842309/",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Подлинная запись, фрагмент 0.16–4.05 с. Смягчены края, убраны низкий гул и часть высоких шумов, отрегулирована громкость. MP3."
+    },
+    "habitat": "На фермах часто держат японских перепелов. Они гораздо меньше кур и большую часть времени проводят на земле.",
+    "behavior": "Перепёлка склёвывает семена и мелких беспозвоночных. Клюв у неё короткий и удобный для сбора пищи с земли.",
+    "sources": [
+      {
+        "label": "Extension · Японские перепела на небольших фермах",
+        "url": "https://poultry.extension.org/articles/poultry-management/raising-japanese-quail-in-small-and-backyard-flocks/"
+      },
+      {
+        "label": "Mississippi State University Extension · Сроки вылупления",
+        "url": "https://extension.msstate.edu/publications/the-avian-embryo"
+      }
+    ]
+  },
+  "guineafowl": {
+    "name": "Цесарка",
+    "sound": "Чек-чек!",
+    "facts": [
+      "Если цесарка заметит незнакомое животное или услышит подозрительный шум, она громко кричит.",
+      "Цесарки обычно держатся вместе и перекликаются. Если одна птица отстала, голос помогает ей найти остальных."
+    ],
+    "recording": {
+      "file": "guineafowl",
+      "title": "Fowl - Guineafowl, Domestic Guineafowl; Two Vocalizations",
+      "author": "TheKingOfGeeks360 (TKOG360)",
+      "license": "CC0 1.0",
+      "source": "https://freesound.org/people/TheKingOfGeeks360/sounds/777761/",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Подлинная запись, фрагмент 0.01–1.76 с. Смягчены края, убраны низкий гул и часть высоких шумов, отрегулирована громкость. MP3."
+    },
+    "habitat": "Домашние цесарки произошли от птиц из Африки. На ферме они гуляют группой и могут ночевать в птичнике, как куры.",
+    "behavior": "Цесарка умеет летать, но по двору охотнее бегает. При опасности она иногда взлетает или забирается повыше.",
+    "sources": [
+      {
+        "label": "Extension · Цесарки на небольших фермах",
+        "url": "https://poultry.extension.org/articles/poultry-management/raising-guinea-fowl-in-small-and-backyard-flocks/"
+      }
+    ]
   }
 };

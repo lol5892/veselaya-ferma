@@ -32,10 +32,10 @@
       </button>
       <p id="installHint" hidden>Safari → Поделиться → На экран «Домой»</p>
     </section>
-    <div id="viewport" role="region" aria-label="Интерактивная карта фермы" aria-describedby="mapHelp" hidden>
-      <p class="sr-only" id="mapHelp">Нажми на зверя, чтобы открыть карточку. Карту можно двигать пальцем и масштабировать двумя.</p>
+    <div id="viewport" role="region" aria-label="Интерактивная карта фермы" aria-describedby="mapHelp" tabindex="0" hidden>
+      <p class="sr-only" id="mapHelp">Веди пальцем по карте вверх, вниз, вправо или влево. Нажми на животное, чтобы открыть карточку. С клавиатуры двигай карту стрелками, когда карта в фокусе.</p>
       <div id="scene">
-        <img class="panorama" data-src="media/panorama-map.webp" width="2172" height="724" alt="" draggable="false">
+        <img class="panorama" data-src="media/panorama-map.webp" width="2172" height="1610" alt="" draggable="false">
       </div>
     </div>
     <button id="backToChapters" class="quiet map-back" type="button" aria-label="Назад к картам" hidden>
@@ -68,7 +68,7 @@
       <p class="brand">Учим животных</p>
       <h2 id="firstRunTitle">Вместе на ферму!</h2>
       <ol>
-        <li>Откройте «Весёлую ферму» и нажмите на животное.</li>
+        <li>Открой «Весёлую ферму». Двигай карту в любую сторону и нажимай на животных.</li>
         <li>Нажмите «Послушать» и попробуйте вместе повторить его звук.</li>
         <li>Листайте карточки влево и вправо. Прокрутите вниз, чтобы открыть рассказ о животном и интересные факты.</li>
       </ol>

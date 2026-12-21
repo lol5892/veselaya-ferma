@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = `zveroknizhka:${scope.href}:`;
-const cacheName = cachePrefix + "01a98d0fc6bac3ce";
+const cacheName = cachePrefix + "5f05b3a43b57f61d";
 const files = [
   "animals.js",
   "animal-details.js",
@@ -69,9 +69,36 @@ const files = [
   "media/turkey.mp3",
   "media/turkey.png",
   "pwa.js",
+  "media/hen.png",
+  "media/hen-white.png",
+  "media/chick.png",
+  "media/chick-left.png",
+  "media/chick-right.png",
+  "media/quail.png",
+  "media/guineafowl.png",
+  "media/tap/hen.png",
+  "media/tap/hen-white.png",
+  "media/tap/chick.png",
+  "media/tap/chick-left.png",
+  "media/tap/chick-right.png",
+  "media/tap/quail.png",
+  "media/tap/guineafowl.png",
+  "media/hen.mp3",
+  "media/chick.mp3",
+  "media/quail.mp3",
+  "media/guineafowl.mp3",
+  "media/cards/hen.webp",
+  "media/cards/chick.webp",
+  "media/cards/quail.webp",
+  "media/cards/guineafowl.webp",
   "style.css"
 ];
 const cardArtURLs = new Set([
+  "media/cards/hen.webp",
+  "media/cards/chick.webp",
+  "media/cards/quail.webp",
+  "media/cards/guineafowl.webp",
+
   "media/cards/bee.webp",
   "media/cards/cat.webp",
   "media/cards/cow.webp",
